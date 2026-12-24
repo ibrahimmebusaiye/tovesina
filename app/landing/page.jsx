@@ -35,19 +35,19 @@ const slides = [
     title: "CIVIL ENGINEERING & CONSTRUCTION",
     description:
       "We provide structural designs, bills of quantities, building services, land surveying and construction management.",
-    image: "/images/hero/construction.jpg",
+    image: "/images/homeconstruction.png",
   },
   {
     title: "RENEWABLE ENERGY",
     description:
       "We provide energy efficiency research, solar panel installation, repairs and maintenance.",
-    image: "/images/hero/renewable-energy.jpg",
+    image: "/images/solar.jpg",
   },
   {
     title: "AGRIBUSINESS",
     description:
       "We provide value addition, product marketing, pest control, plant health, capacity building and farm management.",
-    image: "/images/hero/agribusiness.jpg",
+    image: "/images/agribusinesshero.jpg",
   },
 ];
 
@@ -56,7 +56,7 @@ const services = [
     title: "Real Estate",
     description:
       "Property development, management, valuation, sales, leasing and rental services.",
-    image: "/images/services/real-estate.jpg",
+    image: "/images/realestate.png",
     link: "/services",
   },
   {
@@ -84,21 +84,21 @@ const services = [
     title: "Renewable Energy",
     description:
       "Energy efficiency solutions, solar installation, repairs and maintenance.",
-    image: "/images/services/renewable-energy.jpg",
+    image: "/images/solarhome.png",
     link: "/services",
   },
   {
     title: "Civil Engineering & Construction",
     description:
       "Engineering, surveying, construction management and building solutions.",
-    image: "/images/services/construction.jpg",
+    image: "/images/homeconstruction2.png",
     link: "/services",
   },
   {
     title: "Agribusiness",
     description:
       "Agricultural support, farm management, product marketing and capacity building.",
-    image: "/images/services/agribusiness.jpg",
+    image: "/images/agribusiness-hero.png",
     link: "/services",
   },
 ];
@@ -135,7 +135,7 @@ const activities = [
   },
   {
     title: "Solar Installation",
-    image: "/images/activities/solar.jpg",
+    image: "/images/solaractivities.png",
   },
 ];
 
@@ -176,7 +176,7 @@ export default function LandingPage() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
-    }, 10000); // Change this value to adjust slide duration.
+    }, 10000);
 
     return () => clearInterval(timer);
   }, []);
@@ -185,60 +185,65 @@ export default function LandingPage() {
 
   return (
     <div className="w-full overflow-hidden">
+      {/* =========================
+          1. HERO CAROUSEL
+      ========================= */}
+
       <section className="relative flex min-h-[600px] items-center overflow-hidden bg-[#0A192F] text-white md:min-h-[690px]">
         <div
           key={activeSlide}
           className="absolute inset-0 animate-[heroZoom_10s_ease-in-out]"
           style={{
-            backgroundImage: `linear-gradient(90deg, rgba(52, 58, 66, 0.94), rgba(46, 48, 51, 0.72), rgba(10,25,47,0.35)), url('${currentSlide.image}')`,
+            backgroundImage: `linear-gradient(90deg, rgba(10, 25, 47, 0.68) 0%, rgba(10, 25, 47, 0.43) 50%, rgba(10, 25, 47, 0.18) 100%), url('${currentSlide.image}')`,
             backgroundPosition: "center",
             backgroundSize: "cover",
           }}
         />
+
         {/* Previous slide */}
         <button
-        type="button"
-        onClick={() =>
+          type="button"
+          onClick={() =>
             setActiveSlide((current) =>
-            (current - 1 + slides.length) % slides.length
+              (current - 1 + slides.length) % slides.length
             )
-        }
-        aria-label="Previous slide"
-        className="absolute left-5 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#0A192F]/50 text-white transition hover:bg-[#00A6CE] md:left-8"
+          }
+          aria-label="Previous slide"
+          className="absolute left-5 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#0A192F]/50 text-white transition hover:bg-[#00A6CE] md:left-8"
         >
-        <FontAwesomeIcon icon={faChevronLeft} />
+          <FontAwesomeIcon icon={faChevronLeft} />
         </button>
 
         {/* Next slide */}
         <button
-        type="button"
-        onClick={() =>
+          type="button"
+          onClick={() =>
             setActiveSlide((current) =>
-            (current + 1) % slides.length
+              (current + 1) % slides.length
             )
-        }
-        aria-label="Next slide"
-        className="absolute right-5 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#0A192F]/50 text-white transition hover:bg-[#00A6CE] md:right-8"
+          }
+          aria-label="Next slide"
+          className="absolute right-5 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-[#0A192F]/50 text-white transition hover:bg-[#00A6CE] md:right-8"
         >
-        <FontAwesomeIcon icon={faChevronRight} />
+          <FontAwesomeIcon icon={faChevronRight} />
         </button>
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
 
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
           <div
             key={`hero-content-${activeSlide}`}
             className="max-w-3xl animate-[heroText_0.9s_ease-out]"
           >
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[4px] text-[#00B4D8]">
+            <p className="mb-5 text-sm font-semibold uppercase tracking-[4px] text-[#00B4D8] [text-shadow:0_2px_8px_rgba(0,0,0,0.7)]">
               Tovesina Asset Management
             </p>
 
-            <h1 className="text-4xl font-extrabold leading-tight md:text-6xl lg:text-7xl">
+            <h1 className="text-4xl font-extrabold leading-tight text-white [text-shadow:0_3px_12px_rgba(0,0,0,0.55)] md:text-6xl lg:text-7xl">
               {currentSlide.title}
             </h1>
 
             <div className="my-7 h-1 w-20 rounded-full bg-[#00B4D8]" />
 
-            <p className="max-w-2xl text-base leading-8 text-gray-200 md:text-lg">
+            <p className="max-w-2xl text-base leading-8 text-gray-100 [text-shadow:0_2px_8px_rgba(0,0,0,0.65)] md:text-lg">
               {currentSlide.description}
             </p>
 
@@ -318,7 +323,6 @@ export default function LandingPage() {
 
       <section className="bg-white px-5 py-24 md:py-28">
         <div className="mx-auto max-w-7xl">
-
           <SectionHeading
             eyebrow="What We Do"
             title="Our Business & Services"
@@ -331,7 +335,6 @@ export default function LandingPage() {
                 key={service.title}
                 className="group overflow-hidden rounded-lg border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
               >
-                {/* Service image */}
                 <div
                   className="relative h-56 overflow-hidden bg-[#0A192F]"
                   style={{
@@ -364,7 +367,6 @@ export default function LandingPage() {
               </article>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -374,28 +376,22 @@ export default function LandingPage() {
 
       <section className="bg-[#F4F8FB] px-5 py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
-
-          {/* Image */}
           <div
             className="relative min-h-[350px] overflow-hidden rounded-lg bg-[#0A192F] md:min-h-[480px]"
             style={{
-              backgroundImage:
-                "url('/images/about/company.jpg')",
+              backgroundImage: "url('/images/about/company.jpg')",
               backgroundPosition: "center",
               backgroundSize: "cover",
             }}
           >
             <div className="absolute bottom-0 left-0 bg-[#00A6CE] px-8 py-6 text-white">
-              <p className="text-2xl font-extrabold">
-                TOVESINA
-              </p>
+              <p className="text-2xl font-extrabold">TOVESINA</p>
               <p className="text-xs font-semibold tracking-[3px]">
                 ASSET MANAGEMENT
               </p>
             </div>
           </div>
 
-          {/* Text */}
           <div>
             <p className="mb-3 text-sm font-bold uppercase tracking-[3px] text-[#00A6CE]">
               Get To Know Us
@@ -435,7 +431,6 @@ export default function LandingPage() {
 
       <section className="bg-white px-5 py-24">
         <div className="mx-auto max-w-7xl">
-
           <SectionHeading
             eyebrow="Why Tovesina"
             title="Why Choose Our Services?"
@@ -490,7 +485,6 @@ export default function LandingPage() {
 
       <section className="bg-[#F4F8FB] px-5 py-20">
         <div className="mx-auto max-w-7xl">
-
           <SectionHeading
             eyebrow="Our Network"
             title="Our Clients & Partners"
@@ -506,13 +500,10 @@ export default function LandingPage() {
                 key={client}
                 className="flex min-h-32 items-center justify-center rounded-lg border border-gray-100 bg-white p-6 text-center shadow-sm"
               >
-                <p className="font-bold text-[#0A192F]">
-                  {client}
-                </p>
+                <p className="font-bold text-[#0A192F]">{client}</p>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -522,7 +513,6 @@ export default function LandingPage() {
 
       <section className="bg-white px-5 py-24">
         <div className="mx-auto max-w-7xl">
-
           <SectionHeading
             eyebrow="Client Experiences"
             title="What People Say About Us"
@@ -555,7 +545,6 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -565,7 +554,6 @@ export default function LandingPage() {
 
       <section className="bg-[#F4F8FB] px-5 py-24">
         <div className="mx-auto max-w-7xl">
-
           <SectionHeading
             eyebrow="Our Work"
             title="Some Of Our Activities"
@@ -597,7 +585,6 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -631,7 +618,6 @@ export default function LandingPage() {
           </a>
         </div>
       </section>
-
     </div>
   );
 }
